@@ -1,0 +1,60 @@
+{
+  "name": "Abhishek Anand",
+  "title": "Computer Science Student & Programmer",
+  "contact": {
+    "email": "acedmicabhishek@gmail.com",
+    "phone": "+91-6299094152",
+    "linkedin": "https://linkedin.com/in/abhishek-anand-089709362",
+    "github": "https://github.com/acedmicabhishek"
+  },
+  "about": "Low-level systems programmer specializing in C, C++ and x86/ARM Assembly. Experienced in OS internals, compiler construction, memory management, multithreading, and hardware-near optimization. Focused on Linux-based performance engineering, graphics pipelines, and bare-metal development.",
+  "work_experience": [
+    {
+      "company": "Matiks",
+      "period": "June 2025 – July 2025",
+      "role": "Full Stack Developer (Performance & Stability Focus)",
+      "location": "Remote",
+      "details": [
+        "Worked on Skia-based GPU rendering to ensure smooth, hardware-accelerated UI animations.",
+        "Designed and built the Math Maze game mode with interactive logic and realtime animation flow.",
+        "Co-developed Code Duals – a 1v1 competitive coding platform with matchmaking and leaderboards, similar to LeetCode PvP.",
+        "Collaborated across the stack: frontend (React, Expo, TypeScript, Next.js), backend (GoLang, GraphQL, NestJS, Redis, Socket.IO).",
+        "Delivered scalable features with minimal latency and strong cross-device compatibility.",
+        "Matiks had over 250,000 active users during my internship period, and my contributions impacted thousands of daily sessions."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "BrainDance OS - Custom Operating System",
+      "link": "https://github.com/acedmicabhishek/braindance-os",
+      "description": "Designed and developed a hybrid ring-0 operating system from scratch with its own bootloader, protected mode kernel, memory manager, and syscall interface. Implemented a FAT-like virtual file system, panic/logging system, custom shell, and visual diagnostics tools. Created a custom file system (BDFS) and a new executable format (.bdx) to run user programs with system call integration. Wrote a VESA-compatible GPU driver to support 2D/3D rendering, game display, and debugging overlays. Focused on low-level control, aesthetics, and modularity while working in bare-metal x86 environment."
+    },
+    {
+      "title": "CAT - Compile Atomic Text (LLVM-Based Compiler)",
+      "link": "https://github.com/acedmicabhishek/cat-compiler",
+      "description": "Developed a minimal compiler frontend and IR generator built directly on LLVM, designed for a lightweight statically-typed language. Supports variable declarations, arithmetic expressions, and type inference; compiles to optimized LLVM IR. Focus on clean codegen, simplicity, and LLVM-native design patterns. Successor to earlier project KPP."
+    },
+    {
+      "title": "Calcium 3D - Lightweight Game Engine",
+      "link": "https://github.com/acedmicabhishek/calcium-3d",
+      "description": "Engineered a cross-platform 3D software renderer capable of real-time rendering using C++ and OpenGL. Supports .obj model loading, texture mapping, camera control, lighting simulation, and transformation matrices. Built from scratch without engines like Unity/Unreal for educational performance testing and deep graphics control."
+    }
+  ],
+  "skills": {
+    "Programming Languages": ["C", "C++", "x86/ARM Assembly", "Python", "JavaScript", "GO", "Verilog", "Rust"],
+    "Systems Programming": ["Kernel Development", "Compiler Design", "Multithreading", "Memory Management", "Concurrency", "Bare-metal Programming", "Low-level Debugging"],
+    "Web Technologies": ["MERN", "React.js", "Next.js", "NestJS", "HTML5", "JavaScript", "CSS", "SQL"],
+    "Graphics & GPU": ["GLSL (Shaders)", "OpenGL (Basics)", "VESA", "Shader Pipeline Understanding"],
+    "Tools & Environments": ["Visual Studio", "VS Code", "Vim", "GNU Make", "NASM", "FASM", "Git", "GitHub", "Arch Linux"],
+    "Soft Skills": ["Analytical Thinking", "Problem Solving", "Systematic Debugging", "Hardware Understanding"]
+  },
+  "education": {
+    "institution": "Cambridge Institute of Technology",
+    "location": "Ranchi, Jharkhand",
+    "degree": "Bachelor of Technology in Computer Science & Engineering (3rd year)",
+    "graduation": "2026",
+    "gpa": "8.0/10.0",
+    "coursework": ["Computer Organization & Architecture", "Operating System", "Data Structures & Algorithms", "Object-Oriented Programming", "Web Technology"]
+  }
+}
