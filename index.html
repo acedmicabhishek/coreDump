@@ -17,7 +17,6 @@
         }
 
         body {
-            /* Space background */
             background-color: #000;
             background-image: 
                 radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
@@ -153,7 +152,6 @@ cursor: pointer;
             to { transform: scale(1.02); border-color: blue; }
         }
 
-        /* OS UI ELEMENTS */
         .window {
             background: #c0c0c0;
             border: 2px outset #fff;
@@ -202,7 +200,6 @@ cursor: pointer;
             background: #fff;
         }
 
-        /* Navigation */
         .navbar {
             background: #c0c0c0;
             border: 2px ridge #fff;
@@ -226,7 +223,6 @@ cursor: pointer;
             border: 2px inset #fff;
         }
 
-        /* Layout */
         .content-wrapper {
             display: flex;
             gap: 10px;
@@ -242,7 +238,6 @@ cursor: pointer;
             flex-shrink: 0;
         }
 
-        /* Typography */
         h1 {
             color: #000;
             text-align: center;
@@ -257,14 +252,12 @@ cursor: pointer;
             color: #000;
             margin-bottom: 10px;
             font-weight: bold;
-            font-family: 'Excelorate', sans-serif;
         }
 
         h3 {
             font-size: 12px;
             margin: 10px 0 5px 0;
             font-weight: bold;
-            font-family: 'Excelorate', sans-serif;
         }
 
         a { color: #0000ff; }
@@ -290,7 +283,6 @@ cursor: pointer;
             margin: 10px 0;
         }
 
-        /* Marquee */
         .marquee-container {
             background: #000;
             color: #0f0;
@@ -484,6 +476,16 @@ cursor: pointer;
                     <a href="https://youtu.be/Hvcps5dFzfc?si=FfOFIkOUVn8zijrQ"><img src="./ads/ps2-2.jpg" alt="PS2 Ad 2" style="width: 100%; border: 1px solid #000;"></a>
                 </div>
 
+                <!-- IBM Ad -->
+                <div class="ad-text-only">
+                    <a href="https://example.com"><img src="./ads/ibm.jpg" alt="IBM Ad" style="width: 100%; border: 1px solid #000;"></a>
+                </div>
+
+                <!-- Intel Ad -->
+                <div class="ad-text-only">
+                    <a href="https://example.com"><img src="./ads/intel.jpg" alt="Intel Ad" style="width: 100%; border: 1px solid #000;"></a>
+                </div>
+
             </div>
 
             <div class="main-content">
@@ -498,7 +500,7 @@ cursor: pointer;
                         </div>
                     </div>
                     <div class="window-body">
-                        <h2>About Me</h2>
+                        <h2 style="color: #000000; font-size: 18px;">About Me</h2>
                         <p>Welcome to my corner of the internet! I'm a <strong>low-level systems programmer</strong> specializing in <strong>C</strong>, <strong>C++</strong>, and <strong>x86/ARM Assembly</strong>.</p>
                         <p>My expertise includes OS internals, compiler construction, memory management, multithreading, and hardware-near optimization. I'm currently focused on Linux-based performance engineering, graphics pipelines, and bare-metal development.</p>
                         <p><strong>Philosophy:</strong> Understanding computers from the ground up - from assembly to high-level abstractions. No frameworks, no bloat, just pure code.</p>
@@ -516,7 +518,7 @@ cursor: pointer;
                         </div>
                     </div>
                     <div class="window-body">
-                        <h2>Work Experience</h2>
+                        <h2 style="color: #000000; font-size: 18px;">Work Experience</h2>
                         
                         <h3>Full Stack Developer (Performance & Stability Focus)</h3>
                         <p><strong>Matiks</strong> | <i>June 2025 – July 2025 | Remote</i></p>
@@ -540,9 +542,10 @@ cursor: pointer;
                         </div>
                     </div>
                     <div class="window-body">
-                        <h2>Featured Projects</h2>
+                        <h2 style="color: #000000; font-size: 18px;">Featured Projects</h2>
                         
                         <div class="project">
+                            <img src="./projects/braindance.gif" alt="BrainDance OS" style="float: right; width: 150px; margin-left: 10px;">
                             <h3>⚙️ <a href="https://github.com/acedmicabhishek/braindance-os" target="_blank">BrainDance OS - Custom Operating System</a></h3>
                             <p><i>Status: Alpha | Language: C/x86 Assembly</i></p>
                             <p>Designed and developed a <strong>hybrid ring-0 operating system from scratch</strong> with custom bootloader, protected mode kernel, memory manager, and syscall interface. Features panic/logging system, custom shell, and visual diagnostics.</p>
@@ -551,6 +554,7 @@ cursor: pointer;
                         </div>
 
                         <div class="project">
+                            <img src="./projects/cat.png" alt="CAT Compiler" style="float: right; width: 150px; margin-left: 10px;">
                             <h3>⚙️ <a href="https://github.com/acedmicabhishek/cat-compiler" target="_blank">CAT - Compile Atomic Text (LLVM Compiler)</a></h3>
                             <p><i>Status: Stable | Language: C++/LLVM</i></p>
                             <p>Minimal <strong>compiler frontend and IR generator</strong> built on LLVM for a lightweight statically-typed language. Supports variable declarations, arithmetic expressions, and type inference.</p>
@@ -559,6 +563,7 @@ cursor: pointer;
                         </div>
 
                         <div class="project">
+                            <img src="./projects/calcium3d.png" alt="Calcium 3D" style="float: right; width: 150px; margin-left: 10px;">
                             <h3>⚙️ <a href="https://github.com/acedmicabhishek/calcium-3d" target="_blank">Calcium 3D - Lightweight Game Engine</a></h3>
                             <p><i>Status: Beta | Language: C++</i></p>
                             <p>Cross-platform <strong>3D software renderer</strong> with real-time rendering capabilities. Supports .obj model loading, texture mapping, camera control, lighting simulation, and transformation matrices.</p>
@@ -703,8 +708,7 @@ cursor: pointer;
         </div>
 
         <div style="text-align: center; padding: 20px; background: #c0c0c0;">
-            <img src="https://anlucas.neocities.org/88x31Buttons/construction.gif" alt="Under Construction">
-            <p style="margin-top: 10px;"><small>Copyright © 2025 Abhishek Anand. All rights reserved.</small></p>
+         <p style="margin-top: 10px;"><small>Copyright © 2025 Abhishek Anand. All rights reserved.</small></p>
             <p><small>Best viewed in Netscape Navigator 4.0 at 800x600 resolution.</small></p>
             <p><small>This page is 100% JavaScript-free and hand-coded in Notepad.</small></p>
         </div>
