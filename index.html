@@ -3,278 +3,712 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Abhishek Anand</title>
+    <title>Abhishek Anand - Systems Programmer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @font-face {
+            font-family: 'Excelorate';
+            src: url('font/excelorate-font.otf') format('opentype');
+        }
+
+        body {
+            /* Space background */
+            background-color: #000;
+            background-image: 
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px),
+                radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 3px);
+            background-size: 550px 550px, 350px 350px, 250px 250px;
+            background-position: 0 0, 40px 60px, 130px 270px;
+            font-family: "MS Sans Serif", "Geneva", sans-serif;
+            font-size: 12px;
+            color: #000;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1024px;
+            margin: 0 auto;
+            background: #c0c0c0;
+            border: 2px outset #fff;
+            box-shadow: 10px 10px 0px #000;
+            padding: 2px;
+        }
+        .ad-winner {
+background: #ffff00;
+border: 3px solid #ff0000;
+color: #ff0000;
+padding: 10px;
+text-align: center;
+font-weight: bold;
+font-size: 14px;
+margin: 10px;
+animation: pulse 0.5s infinite alternate;
+cursor: pointer;
+}
+        .ad-game {
+            background: #000;
+            border: 4px dashed #ff00ff;
+            color: #00ff00;
+            text-align: center;
+            padding: 10px;
+            margin: 10px 0;
+            font-family: 'Comic Sans MS', sans-serif;
+            cursor: crosshair;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ad-game::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            to { left: 100%; }
+        }
+
+        .ad-game:hover {
+            background: #1a1a1a;
+            animation: buzz 0.1s infinite;
+        }
+
+        .ad-game:hover {
+            background: #1a1a1a;
+        }
+ @keyframes buzz {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(-1px, 1px); }
+            50% { transform: translate(1px, -1px); }
+            75% { transform: translate(-1px, -1px); }
+        }
+
+        .ad-game-text {
+            font-size: 16px;
+            animation: rainbow 1s infinite;
+            position: relative;
+            z-index: 1;
+        }
+
+.ad-text-only {
+            background: #fff;
+            border: 1px solid #000;
+            padding: 8px;
+            font-family: "Times New Roman", serif;
+            font-size: 13px;
+            text-align: center;
+            margin: 10px 0;
+            transition: transform 0.2s;
+        }
+
+        .ad-text-only:hover {
+            transform: scale(1.05);
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .ad-banner {
+            background: linear-gradient(90deg, #000080, #0000ff, #000080);
+            background-size: 200% 100%;
+            animation: gradientShift 3s ease infinite;
+            border: 4px ridge #fff;
+            color: #fff;
+            text-align: center;
+            padding: 15px;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+ @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes rainbow {
+            0% { color: #ff0000; text-shadow: 0 0 10px #ff0000; }
+            20% { color: #ffff00; text-shadow: 0 0 10px #ffff00; }
+            40% { color: #00ff00; text-shadow: 0 0 10px #00ff00; }
+            60% { color: #00ffff; text-shadow: 0 0 10px #00ffff; }
+            80% { color: #0000ff; text-shadow: 0 0 10px #0000ff; }
+            100% { color: #ff00ff; text-shadow: 0 0 10px #ff00ff; }
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); border-color: red; }
+            to { transform: scale(1.02); border-color: blue; }
+        }
+
+        /* OS UI ELEMENTS */
+        .window {
+            background: #c0c0c0;
+            border: 2px outset #fff;
+            margin: 10px;
+            box-shadow: 2px 2px 0 #808080;
+        }
+
+        .title-bar {
+            background: linear-gradient(to right, #000080, #1084d0);
+            padding: 2px 4px;
+            color: #fff;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            letter-spacing: 0.5px;
+        }
+
+        .title-bar.active {
+            background: #000080;
+        }
+
+        .title-bar-buttons {
+            display: flex;
+            gap: 2px;
+        }
+
+        .title-button {
+            width: 14px;
+            height: 12px;
+            background: #c0c0c0;
+            border: 1px outset #fff;
+            font-size: 8px;
+            line-height: 10px;
+            text-align: center;
+            color: #000;
+            cursor: pointer;
+        }
+
+        .title-button:active {
+            border: 1px inset #fff;
+        }
+
+        .window-body {
+            padding: 10px;
+            background: #fff;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: #c0c0c0;
+            border: 2px ridge #fff;
+            padding: 5px;
+            text-align: center;
+            margin: 10px;
+        }
+
+        .navbar a {
+            color: #000;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: bold;
+            border: 2px outset #fff;
+            padding: 2px 6px;
+            background: #c0c0c0;
+            display: inline-block;
+        }
+
+        .navbar a:active {
+            border: 2px inset #fff;
+        }
+
+        /* Layout */
+        .content-wrapper {
+            display: flex;
+            gap: 10px;
+            margin: 10px;
+        }
+
+        .main-content {
+            flex: 1;
+        }
+
+        .sidebar {
+            width: 180px;
+            flex-shrink: 0;
+        }
+
+        /* Typography */
+        h1 {
+            color: #000;
+            text-align: center;
+            font-size: 24px;
+            margin: 10px 0;
+            font-family: 'Excelorate', serif;
+            font-style: italic;
+        }
+
+        h2 {
+            font-size: 14px;
+            color: #000;
+            margin-bottom: 10px;
+            font-weight: bold;
+            font-family: 'Excelorate', sans-serif;
+        }
+
+        h3 {
+            font-size: 12px;
+            margin: 10px 0 5px 0;
+            font-weight: bold;
+            font-family: 'Excelorate', sans-serif;
+        }
+
+        a { color: #0000ff; }
+        a:visited { color: #800080; }
+
+        p {
+            margin: 5px 0;
+            line-height: 1.4;
+        }
+
+        ul {
+            margin-left: 20px;
+        }
+
+        li {
+            margin: 5px 0;
+        }
+
+        .project {
+            background: #fff;
+            border: 1px inset #808080;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        /* Marquee */
+        .marquee-container {
+            background: #000;
+            color: #0f0;
+            font-family: 'Courier New', monospace;
+            padding: 4px;
+            border: 2px inset #808080;
+            margin: 10px;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .marquee-text {
+            display: inline-block;
+            animation: scroll 20s linear infinite;
+        }
+
+        @keyframes scroll {
+            from { transform: translateX(100%); }
+            to { transform: translateX(-100%); }
+        }
+
+        .blink-text {
+            animation: blink 1s infinite;
+            color: red;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td {
+            padding: 4px;
+            vertical-align: top;
+        }
+
+        hr {
+            border-top: 1px solid #808080;
+            border-bottom: 1px solid #fff;
+            margin: 10px 0;
+        }
+
+        .counter {
+            border: 2px inset #808080;
+            background: #000;
+            color: #ff0000;
+            padding: 2px 10px;
+            font-family: 'Courier New', monospace;
+            display: inline-block;
+            letter-spacing: 2px;
+        }
+
+        .badge-container {
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        pr {
+            display: inline-block;
+            background: #c0c0c0;
+            border: 1px solid #808080;
+            padding: 2px 5px;
+            margin: 2px;
+            font-size: 9px;
+            box-shadow: 1px 1px 0 #000;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #c0c0c0;
+            border: 1px solid #808080;
+            padding: 2px 5px;
+            margin: 2px;
+            font-size: 9px;
+            box-shadow: 1px 1px 0 #000;
+        }
+
+        .scrollable-section {
+            background: #fff;
+            border: 1px inset #808080;
+            padding: 10px;
+            margin: 10px 0;
+            max-height: 200px;
+            overflow-y: scroll;
+        }
+    </style>
 </head>
-<body bgcolor="#f0f0e0">
-    <center>
-        <table width="90%" border="0" cellpadding="0" cellspacing="0" bgcolor="#f0f0e0">
-            <!-- Top Header Section -->
-            <tr>
-                <td colspan="2" align="center" bgcolor="#e0e0d0">
-                    <table border="0" cellpadding="15" cellspacing="0" width="100%">
-                        <tr>
-                            <td align="left">
-                                <font size="6"><b>Abhishek Anand</b></font>
-                            </td>
-                            <td align="right">
-                                <img src="assets/profile.jpg" alt="Abhishek Anand Profile" width="100" height="100" border="0">
-                            </td>
-                        </tr>
-                    </table>
-                    <table border="0" cellpadding="5" cellspacing="0" width="100%">
-                        <tr>
-                            <td align="center">
-                                <a href="#about"><font color="#000080">About</font></a> &nbsp;|&nbsp;
-                                <a href="#experience"><font color="#000080">Experience</font></a> &nbsp;|&nbsp;
-                                <a href="#projects"><font color="#000080">Projects</font></a> &nbsp;|&nbsp;
-                                <a href="#skills"><font color="#000080">Skills</font></a> &nbsp;|&nbsp;
-                                <a href="#education"><font color="#000080">Education</font></a> &nbsp;|&nbsp;
-                                <a href="#contact"><font color="#000080">Contact</font></a>
-                            </td>
-                        </tr>
-                    </table>
-                    <br>
-                </td>
-            </tr>
+<body>
+    <div class="container">
+        
+        <div class="ad-winner">
+             CONGRATULATIONS VISITOR #4152!<br>
+            <span class="blink-text">YOU HAVE BEEN SELECTED!</span><br>
+            <a href="https://youtu.be/6ND_nGh2GW0?si=62I3o4NZAU9--cVl"><small>Click here to claim your FREE iPod Nano!</small></a>
+        </div>
 
-            <!-- Main Content Area -->
-            <tr>
-                <td width="70%" valign="top" bgcolor="#ffffff" cellpadding="20">
-                    <table width="100%" border="0" cellpadding="10" cellspacing="0">
-                        <tr>
-                            <td>
-                                <a name="about"></a>
-                                <h2>About Me</h2>
-                                <p>Low-level systems programmer specializing in C, C++ and x86/ARM Assembly. Experienced in OS internals, compiler construction, memory management, multithreading, and hardware-near optimization. Focused on Linux-based performance engineering, graphics pipelines, and bare-metal development.</p>
-                                <br>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <a name="experience"></a>
-                                <h2>Work Experience</h2>
-                                <table border="0" cellpadding="5" cellspacing="0" width="100%">
-                                    <tr>
-                                        <td colspan="2">
-                                            <h3><b>Full Stack Developer (Performance & Stability Focus)</b> at Matiks</h3>
-                                            <p><i>June 2025 – July 2025 | Remote</i></p>
-                                            <ul>
-                                                <li>Worked on Skia-based GPU rendering to ensure smooth, hardware-accelerated UI animations.</li>
-                                                <li>Designed and built the Math Maze game mode with interactive logic and realtime animation flow.</li>
-                                                <li>Co-developed Code Duals – a 1v1 competitive coding platform with matchmaking and leaderboards, similar to LeetCode PvP.</li>
-                                                <li>Collaborated across the stack: frontend (React, Expo, TypeScript, Next.js), backend (GoLang, GraphQL, NestJS, Redis, Socket.IO).</li>
-                                                <li>Delivered scalable features with minimal latency and strong cross-device compatibility.</li>
-                                                <li>Matiks had over 250,000 active users during my internship period, and my contributions impacted thousands of daily sessions.</li>
-                                            </ul>
-                                        </td>
-                                    </tr>
-                                </table>
-                                <br>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <a name="projects"></a>
-                                <h2>Projects</h2>
-                                <table border="0" cellpadding="10" cellspacing="0" width="100%">
-                                    <tr>
-                                        <td valign="top" width="40%">
-                                            <a href="projects/braindance.gif" target="_blank"><img src="projects/braindance.gif" alt="BrainDance OS" width="100%" border="0"></a>
-                                        </td>
-                                        <td valign="top" width="60%">
-                                            <h3><a href="https://github.com/acedmicabhishek/braindance-os" target="_blank"><font color="#000080"><b>BrainDance OS - Custom Operating System</b></font></a></h3>
-                                            <p>Designed and developed a hybrid ring-0 operating system from scratch with its own bootloader, protected mode kernel, memory manager, and syscall interface. panic/logging system, custom shell, and visual diagnostics tools. Created a custom file system (BDFS) and a new executable format (.bdx) to run user programs with system call integration. Focused on low-level control, aesthetics, and modularity while working in bare-metal x86 environment.</p>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td colspan="2"><hr></td>
-                                    </tr>
-                                    <tr>
-                                        <td valign="top" width="40%">
-                                            <a href="projects/cat.png" target="_blank"><img src="projects/cat.png" alt="CAT Compiler" width="100%" border="0"></a>
-                                        </td>
-                                        <td valign="top" width="60%">
-                                            <h3><a href="https://github.com/acedmicabhishek/cat-compiler" target="_blank"><font color="#000080"><b>CAT - Compile Atomic Text (LLVM-Based Compiler)</b></font></a></h3>
-                                            <p>Developed a minimal compiler frontend and IR generator built directly on LLVM, designed for a lightweight statically-typed language. Supports variable declarations, arithmetic expressions, and type inference; compiles to optimized LLVM IR. Focus on clean codegen, simplicity, and LLVM-native design patterns. Successor to earlier project KPP.</p>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td colspan="2"><hr></td>
-                                    </tr>
-                                    <tr>
-                                        <td valign="top" width="40%">
-                                            <a href="projects/calcium3d.png" target="_blank"><img src="projects/calcium3d.png" alt="Calcium 3D" width="100%" border="0"></a>
-                                        </td>
-                                        <td valign="top" width="60%">
-                                            <h3><a href="https://github.com/acedmicabhishek/calcium-3d" target="_blank"><font color="#000080"><b>Calcium 3D - Lightweight Game Engine</b></font></a></h3>
-                                            <p>Engineered a cross-platform 3D software renderer capable of real-time rendering using C++ and OpenGL. Supports .obj model loading, texture mapping, camera control, lighting simulation, and transformation matrices. Built from scratch without engines like Unity/Unreal for educational performance testing and deep graphics control.</p>
-                                        </td>
-                                    </tr>
-                                </table>
-                                <br>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <a name="hardware"></a>
-                                <h2>Hardware Research</h2>
-                                <table border="0" cellpadding="5" cellspacing="0" width="100%">
-                                    <tr>
-                                        <td colspan="2">
-                                            <ul>
-                                                <li>Conducted research on NAND Flash Memory Architecture</li>
-                                                <li>Studied DDR5 RAM Technology & Performance characteristics</li>
-                                                <li>Analyzed x86 CPU Design & Instruction Sets</li>
-                                            </ul>
-                                        </td>
-                                    </tr>
-                                </table>
-                                <br>
-                            </td>
-                        </tr>
-                    </table>
-                </td>
+        <div class="window">
+            <div class="title-bar active">
+                <span>God's Nightmares</span>
+                <div class="title-bar-buttons">
+                    <div class="title-button">_</div>
+                    <div class="title-button">□</div>
+                    <div class="title-button">X</div>
+                </div>
+            </div>
+            <div class="window-body" style="text-align: center;">
+                <h1>~*~ Abhishek Anand ~*~</h1>
+                <p><strong>Systems Programmer | Kernel Goofball | Researcher</strong></p>
+                <p><i>"I don't trust code I can't read in assembly"</i></p>
+                <br>
+                <span class="counter">0 0 0 4 1 5 2</span>
+                <p style="margin-top: 10px;">
+                    <small>Last Updated: December 21, 2025 | <span class="blink-text">ONLINE NOW</span></small>
+                </p>
+            </div>
+        </div>
 
-                <td width="30%" valign="top" bgcolor="#e0e0d0" cellpadding="20"> <!-- Sidebar -->
-                    <table border="0" cellpadding="10" cellspacing="0" width="100%">
-                        <tr>
-                            <td>
-                                <a name="contact"></a>
-                                <h2>Contact Information</h2>
-                                <p><b>Email:</b> <a href="mailto:acedmicabhishek@gmail.com"><font color="#000080">acedmicabhishek@gmail.com</font></a></p>
-                                <p><b>Phone:</b> +91-6299094152</p>
-                                <p><b>LinkedIn:</b> <a href="https://linkedin.com/in/abhishek-anand-089709362" target="_blank"><font color="#000080">abhishek-anand-089709362</font></a></p>
-                                <p><b>GitHub:</b> <a href="https://github.com/acedmicabhishek" target="_blank"><font color="#000080">acedmicabhishek</font></a></p>
-                                <br>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <a name="skills"></a>
-                                <h2>Skills</h2>
-                                <table border="0" cellpadding="3" cellspacing="0" width="100%">
-                                    <tr>
-                                        <td colspan="2"><h4>Programming Languages:</h4></td>
-                                    </tr>
-                                    <tr>
-                                        <td colspan="2">
-                                            <ul>
-                                                <li>C</li>
-                                                <li>C++</li>
-                                                <li>x86/ARM Assembly</li>
-                                                <li>Python</li>
-                                                <li>JavaScript</li>
-                                                <li>GO</li>
-                                                <li>Verilog</li>
-                                                <li>Rust</li>
-                                            </ul>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td colspan="2"><h4>Systems Programming:</h4></td>
-                                    </tr>
-                                    <tr>
-                                        <td colspan="2">
-                                            <ul>
-                                                <li>Kernel Development</li>
-                                                <li>Compiler Design</li>
-                                                <li>Multithreading</li>
-                                                <li>Memory Management</li>
-                                                <li>Concurrency</li>
-                                                <li>Bare-metal Programming</li>
-                                                <li>Low-level Debugging</li>
-                                            </ul>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td colspan="2"><h4>Web Technologies:</h4></td>
-                                    </tr>
-                                    <tr>
-                                        <td colspan="2">
-                                            <ul>
-                                                <li>MERN</li>
-                                                <li>React.js</li>
-                                                <li>Next.js</li>
-                                                <li>NestJS</li>
-                                                <li>HTML5</li>
-                                                <li>JavaScript</li>
-                                                <li>CSS</li>
-                                                <li>SQL</li>
-                                            </ul>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td colspan="2"><h4>Graphics & GPU:</h4></td>
-                                    </tr>
-                                    <tr>
-                                        <td colspan="2">
-                                            <ul>
-                                                <li>GLSL (Shaders)</li>
-                                                <li>OpenGL (Basics)</li>
-                                                <li>VESA</li>
-                                                <li>Shader Pipeline Understanding</li>
-                                            </ul>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td colspan="2"><h4>Tools & Environments:</h4></td>
-                                    </tr>
-                                    <tr>
-                                        <td colspan="2">
-                                            <ul>
-                                                <li>Visual Studio</li>
-                                                <li>VS Code</li>
-                                                <li>Vim</li>
-                                                <li>GNU Make</li>
-                                                <li>NASM</li>
-                                                <li>FASM</li>
-                                                <li>Git</li>
-                                                <li>GitHub</li>
-                                                <li>Arch Linux</li>
-                                            </ul>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td colspan="2"><h4>Soft Skills:</h4></td>
-                                    </tr>
-                                    <tr>
-                                        <td colspan="2">
-                                            <ul>
-                                                <li>Analytical Thinking</li>
-                                                <li>Problem Solving</li>
-                                                <li>Systematic Debugging</li>
-                                                <li>Hardware Understanding</li>
-                                            </ul>
-                                        </td>
-                                    </tr>
-                                </table>
-                                <br>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <a name="education"></a>
-                                <h2>Education</h2>
-                                <h3><b>Cambridge Institute of Technology</b></h3>
-                                <p>Bachelor of Technology in Computer Science & Engineering (3rd year)</p>
-                                <p>Ranchi, Jharkhand | Graduation: 2026</p>
-                                <p>GPA: 8.0/10.0</p>
-                                <p>Coursework: Computer Organization & Architecture, Operating System, Data Structures & Algorithms, Object-Oriented Programming, Web Technology</p>
-                                <br>
-                            </td>
-                        </tr>
-                    </table>
-                </td>
-            </tr>
+        <div class="navbar">
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#hardware">Hardware</a>
+            <a href="#skills">Skills</a>
+            <a href="#contact">Contact</a>
+        </div>
 
-            <!-- Footer Row -->
-            <tr>
-                <td colspan="2" align="center" bgcolor="#e0e0d0">
-                    <hr width="70%">
-                    <p>&copy; 2025 Abhishek Anand. All rights reserved.</p>
-                </td>
-            </tr>
-        </table>
-    </center>
+        <div class="marquee-container">
+            <div class="marquee-text">
+                +++ WELCOME TO THE BASEMENT +++ C/C++/ASM FOREVER +++ HATE BLOATED FRAMEWORKS +++ ARCH LINUX USER BTW +++ BUILDING OS FROM SCRATCH +++ NO ELECTRON APPS HERE +++
+            </div>
+        </div>
+
+        <div class="content-wrapper">
+            
+            <div class="sidebar">
+                
+                <div class="ad-game">
+                    <div class="ad-game-text">SHOOT THE DUCK!</div>
+                    <div style="font-size: 30px;">0 0</div>
+                    <small>Win $20 CASH!</small>
+                </div>
+
+                <!-- 88x31 Badges -->
+                <div class="badge-container">
+                    <strong style="font-size: 11px;">Site Built With:</strong><br>
+                    <pr>Notepad</pr><br>
+                    <pr>No IE</pr><br>
+                    <pr>Any Browser</pr><br>
+                    <pr>Linux Powered</pr><br>
+                    <pr>Piracy</pr><br><br>
+                </div>
+
+                <div class="window">
+                    <div class="title-bar"><span>Quick Links</span></div>
+                    <div class="window-body">
+                        <ul style="list-style-type: none; margin-left: 0;">
+                            <li><a href="https://github.com/acedmicabhishek" target="_blank">GitHub</a></li>
+                            <li><a href="https://linkedin.com/in/abhishek-anand-089709362" target="_blank">LinkedIn</a></li>
+                            <li><a href="mailto:acedmicabhishek@gmail.com">E-mail Me</a></li>
+                            <!-- <li><a href="#">Guestbook</a></li>
+                            <li><a href="#">Webring</a></li> -->
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="ad-text-only" style="background: #ffffcc;">
+                    <strong>FREE HOMEPAGE!</strong><br>
+                    Get your own site at<br>
+                    <span style="color: red;">GeoCities</span><br>
+                    <a href="https://youtu.be/D8GOeCFFby4?si=PCBIhRcdiBoQ_Z4o">Sign Up Now!</a>
+                </div>
+
+                <!-- Resident evil ad -->
+                <div class="ad-text-only">
+                    <a href="https://youtu.be/u3wS-Q2KBpk?si=EFjVpM0f6gvm5ZtT"><img src="ads/re2-compact.png" alt="Retro Ad" style="width: 100%; border: 1px solid #000;"></a>
+                </div>
+
+                <!-- Misaandrem Ad -->
+                <div class="ad-text-only">
+                    <a href="https://youtu.be/NlJZ-YgAt-c?si=_Ppz7f6dtomEafz9"><img src="ads/Misa_and_Rem.jpg" alt="Misa and Rem" style="width: 100%; border: 1px solid #000;"></a>
+                </div>
+
+                <!-- PS2 Ad 1 -->
+                <div class="ad-text-only">
+                    <a href="https://youtu.be/Hvcps5dFzfc?si=FfOFIkOUVn8zijrQ"><img src="./ads/ps2-1.jpg" alt="PS2 Ad 1" style="width: 100%; border: 1px solid #000;"></a>
+                </div>
+
+                <!-- PS2 Ad 2 -->
+                <div class="ad-text-only">
+                    <a href="https://youtu.be/Hvcps5dFzfc?si=FfOFIkOUVn8zijrQ"><img src="./ads/ps2-2.jpg" alt="PS2 Ad 2" style="width: 100%; border: 1px solid #000;"></a>
+                </div>
+
+            </div>
+
+            <div class="main-content">
+            
+                <div class="window">
+                    <div class="title-bar">
+                        <span><a name="about"></a>C:\User\Abhishek\About.txt</span>
+                        <div class="title-bar-buttons">
+                            <div class="title-button">_</div>
+                            <div class="title-button">□</div>
+                            <div class="title-button">X</div>
+                        </div>
+                    </div>
+                    <div class="window-body">
+                        <h2>About Me</h2>
+                        <p>Welcome to my corner of the internet! I'm a <strong>low-level systems programmer</strong> specializing in <strong>C</strong>, <strong>C++</strong>, and <strong>x86/ARM Assembly</strong>.</p>
+                        <p>My expertise includes OS internals, compiler construction, memory management, multithreading, and hardware-near optimization. I'm currently focused on Linux-based performance engineering, graphics pipelines, and bare-metal development.</p>
+                        <p><strong>Philosophy:</strong> Understanding computers from the ground up - from assembly to high-level abstractions. No frameworks, no bloat, just pure code.</p>
+                        <p><strong>Current Status:</strong> <span class="blink-text">Looking For JOBS</span></p>
+                    </div>
+                </div>
+
+                <div class="window">
+                    <div class="title-bar">
+                        <span><a name="experience"></a>Experience.exe</span>
+                        <div class="title-bar-buttons">
+                            <div class="title-button">_</div>
+                            <div class="title-button">□</div>
+                            <div class="title-button">X</div>
+                        </div>
+                    </div>
+                    <div class="window-body">
+                        <h2>Work Experience</h2>
+                        
+                        <h3>Full Stack Developer (Performance & Stability Focus)</h3>
+                        <p><strong>Matiks</strong> | <i>June 2025 – July 2025 | Remote</i></p>
+                        <ul>
+                            <li>Worked on <strong>Skia-based GPU rendering</strong> to ensure smooth, hardware-accelerated UI animations</li>
+                            <li>Designed and built the <strong>Math Maze</strong> game mode with interactive logic and realtime animation flow</li>
+                            <li>Co-developed <strong>Code Duals</strong> – a 1v1 competitive coding platform with matchmaking and leaderboards (LeetCode PvP style)</li>
+                            <li>Stack: React, Expo, TypeScript, Next.js, GoLang, GraphQL, NestJS, Redis, Socket.IO</li>
+                            <li>Delivered scalable features with minimal latency for <strong>250,000+ active users</strong></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="window">
+                    <div class="title-bar">
+                        <span><a name="projects"></a>Projects.dll</span>
+                        <div class="title-bar-buttons">
+                            <div class="title-button">_</div>
+                            <div class="title-button">□</div>
+                            <div class="title-button">X</div>
+                        </div>
+                    </div>
+                    <div class="window-body">
+                        <h2>Featured Projects</h2>
+                        
+                        <div class="project">
+                            <h3>⚙️ <a href="https://github.com/acedmicabhishek/braindance-os" target="_blank">BrainDance OS - Custom Operating System</a></h3>
+                            <p><i>Status: Alpha | Language: C/x86 Assembly</i></p>
+                            <p>Designed and developed a <strong>hybrid ring-0 operating system from scratch</strong> with custom bootloader, protected mode kernel, memory manager, and syscall interface. Features panic/logging system, custom shell, and visual diagnostics.</p>
+                            <p>Created custom file system (<strong>BDFS</strong>) and executable format (<strong>.bdx</strong>) for running user programs. Focused on low-level control, aesthetics, and modularity in bare-metal x86 environment.</p>
+                            <p><strong>Tech:</strong> C, x86 Assembly, NASM, Bare-metal, Custom Bootloader</p>
+                        </div>
+
+                        <div class="project">
+                            <h3>⚙️ <a href="https://github.com/acedmicabhishek/cat-compiler" target="_blank">CAT - Compile Atomic Text (LLVM Compiler)</a></h3>
+                            <p><i>Status: Stable | Language: C++/LLVM</i></p>
+                            <p>Minimal <strong>compiler frontend and IR generator</strong> built on LLVM for a lightweight statically-typed language. Supports variable declarations, arithmetic expressions, and type inference.</p>
+                            <p>Compiles to optimized LLVM IR with focus on clean codegen and LLVM-native design patterns. Successor to KPP project.</p>
+                            <p><strong>Tech:</strong> C++, LLVM, Compiler Design, Type Systems</p>
+                        </div>
+
+                        <div class="project">
+                            <h3>⚙️ <a href="https://github.com/acedmicabhishek/calcium-3d" target="_blank">Calcium 3D - Lightweight Game Engine</a></h3>
+                            <p><i>Status: Beta | Language: C++</i></p>
+                            <p>Cross-platform <strong>3D software renderer</strong> with real-time rendering capabilities. Supports .obj model loading, texture mapping, camera control, lighting simulation, and transformation matrices.</p>
+                            <p>Built from scratch without Unity/Unreal for educational purposes and deep graphics control.</p>
+                            <p><strong>Tech:</strong> C++, OpenGL, 3D Graphics, Linear Algebra, Rasterization</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="window">
+                    <div class="title-bar">
+                        <span><a name="hardware"></a>Hardware.sys</span>
+                        <div class="title-bar-buttons">
+                            <div class="title-button">_</div>
+                            <div class="title-button">□</div>
+                            <div class="title-button">X</div>
+                        </div>
+                    </div>
+                    <div class="window-body">
+                        <h2>Hardware Research</h2>
+                        <ul>
+                            <li> Conducted research on <strong>NAND Flash Memory Architecture</strong></li>
+                            <li> Studied <strong>DDR5 RAM Technology</strong> & performance characteristics</li>
+                            <li> Analyzed <strong>x86 CPU Design</strong> & instruction sets</li>
+                            <li> Deep dive into memory hierarchies, cache coherence protocols</li>
+                            <li> Understanding hardware to write better low-level code</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="window">
+                    <div class="title-bar">
+                        <span><a name="skills"></a>Skills.cfg</span>
+                        <div class="title-bar-buttons">
+                            <div class="title-button">_</div>
+                            <div class="title-button">□</div>
+                            <div class="title-button">X</div>
+                        </div>
+                    </div>
+                    <div class="window-body">
+                        <h2>Technical Skills</h2>
+                        
+                        <table cellpadding="5" cellspacing="0" border="1" style="background: #fff;">
+                            <tr style="background: #c0c0c0;">
+                                <th>Category</th>
+                                <th>Technologies</th>
+                            </tr>
+                            <tr>
+                                <td><strong>Languages</strong></td>
+                                <td>C, C++, x86/ARM Assembly, Python, JavaScript, GO, Rust, Verilog</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Systems Programming</strong></td>
+                                <td>Kernel Development, Compiler Design, Memory Management, Multithreading, Bare-metal</td>
+                            </tr>
+                            <tr>
+                                <td><strong>OS & Low-Level</strong></td>
+                                <td>Linux Internals, Bootloaders, GDT/IDT, Paging, System Calls, Debugging</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Graphics & GPU</strong></td>
+                                <td>OpenGL, GLSL Shaders, VESA, GPU Pipeline, Rasterization</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Web Stack</strong></td>
+                                <td>MERN, React.js, Next.js, NestJS, GraphQL, Socket.IO, Redis</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tools</strong></td>
+                                <td>Vim, GCC, NASM, FASM, Git, GNU Make, GDB, Arch Linux</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="window">
+                    <div class="title-bar">
+                        <span> Education.doc</span>
+                        <div class="title-bar-buttons">
+                            <div class="title-button">_</div>
+                            <div class="title-button">□</div>
+                            <div class="title-button">X</div>
+                        </div>
+                    </div>
+                    <div class="window-body">
+                        <h2>Education</h2>
+                        <h3>Cambridge Institute of Technology</h3>
+                        <p><strong>Bachelor of Technology in Computer Science & Engineering</strong></p>
+                        <p>Currently in 4th year | Ranchi, Jharkhand</p>
+                        <p><strong>Expected Graduation:</strong> 2026</p>
+                        <p><strong>GPA:</strong> 8.0/10.0</p>
+                        <p><strong>Relevant Coursework:</strong></p>
+                        <ul>
+                            <li>Computer Organization & Architecture</li>
+                            <li>Operating Systems</li>
+                            <li>Data Structures & Algorithms</li>
+                            <li>Object-Oriented Programming</li>
+                            <li>Web Technology</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="window">
+                    <div class="title-bar">
+                        <span><a name="contact"></a>Contact.txt</span>
+                        <div class="title-bar-buttons">
+                            <div class="title-button">_</div>
+                            <div class="title-button">□</div>
+                            <div class="title-button">X</div>
+                        </div>
+                    </div>
+                    <div class="window-body">
+                        <h2>Contact Information</h2>
+                        <table border="0">
+                            <tr>
+                                <td><strong>Email:</strong></td>
+                                <td><a href="mailto:acedmicabhishek@gmail.com">acedmicabhishek@gmail.com</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Phone:</strong></td>
+                                <td>+91 6299094152</td>
+                            </tr>
+                            <tr>
+                                <td><strong>LinkedIn:</strong></td>
+                                <td><a href="https://linkedin.com/in/abhishek-anand-089709362" target="_blank">abhishek-anand-089709362</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>GitHub:</strong></td>
+                                <td><a href="https://github.com/acedmicabhishek" target="_blank">acedmicabhishek</a></td>
+                            </tr>
+                        </table>
+                        <hr>
+                        <p style="text-align: center;"><i>"Feel free to reach out for collaboration, projects, or just to talk about low-level programming!"</i></p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="ad-banner">
+            GET YOUR OWN FREE WEBPAGE AT <span style="color: yellow;">GEOCITIES</span> TODAY! • UNLIMITED VISITORS! • NO CREDIT CARD REQUIRED!
+        </div>
+
+        <div style="text-align: center; padding: 20px; background: #c0c0c0;">
+            <img src="https://anlucas.neocities.org/88x31Buttons/construction.gif" alt="Under Construction">
+            <p style="margin-top: 10px;"><small>Copyright © 2025 Abhishek Anand. All rights reserved.</small></p>
+            <p><small>Best viewed in Netscape Navigator 4.0 at 800x600 resolution.</small></p>
+            <p><small>This page is 100% JavaScript-free and hand-coded in Notepad.</small></p>
+        </div>
+
+    </div>
 </body>
 </html>
